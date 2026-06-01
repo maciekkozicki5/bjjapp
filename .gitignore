@@ -1,0 +1,12 @@
+
+# Sekrety — nigdy do repo
+.env
+ 
+# Go
+backend/bin/
+backend/vendor/
+ 
+# OS
+.DS_Store
+Thumbs.db
+ 

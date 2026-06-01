@@ -1,0 +1,60 @@
+# ==============================================================
+# docker-compose.yml
+# Lokalny stos deweloperski RollDex.
+#
+# Pierwsze uruchomienie:
+#   cp .env.example .env   ← uzupełnij hasła
+#   docker compose up -d
+#
+# Reset bazy (usuwa wszystkie dane):
+#   docker compose down -v
+#   docker compose up -d
+# ==============================================================
+
+services:
+
+  # ------------------------------------------------------------
+  # PostgreSQL 16
+  # ------------------------------------------------------------
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       ${POSTGRES_DB}
+      POSTGRES_USER:     ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      # Hasła ról aplikacyjnych — przekazywane do init.sh
+      ROLLDEX_API_PASSWORD:  ${ROLLDEX_API_PASSWORD}
+      ROLLDEX_SEED_PASSWORD: ${ROLLDEX_SEED_PASSWORD}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # Trwałe dane bazy — przeżywają restart kontenera
+      - postgres_data:/var/lib/postgresql/data
+      # Schematy i seed montowane read-only
+      - ./schemas:/schemas:ro
+      # Skrypt init — PostgreSQL odpala go przy pierwszym starcie
+      - ./docker/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  # ------------------------------------------------------------
+  # Adminer — lekki UI do podglądu bazy w przeglądarce
+  # http://localhost:8080
+  # System: PostgreSQL, Server: db, User/Pass/DB z .env
+  # ------------------------------------------------------------
+  adminer:
+    image: adminer:latest
+    restart: unless-stopped
+    ports:
+      - "8888:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
