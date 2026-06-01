@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>RollDex — Minimalist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            accent: {
+              DEFAULT: '#7C3AED',
+              50:  '#F5F0FE',
+              100: '#EDE4FC',
+              200: '#D9C5F8',
+              500: '#7C3AED',
+              600: '#6D28D9',
+              700: '#5B21B6',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #F9F9FB; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; color: #0F172A; }
+
+    /* hide scrollbars but allow scrolling */
+    ::-webkit-scrollbar { width: 0; height: 0; }
+    * { scrollbar-width: none; }
+
+    ::selection { background: #0F172A; color: #fff; }
+
+    /* Default font-family fallback for Tailwind classes */
+    :where(.font-mono) { font-family: 'JetBrains Mono', ui-monospace, monospace; letter-spacing: -0.005em; }
+
+    /* Keyframes */
+    @keyframes mSlideRight {
+      from { opacity: 0; transform: translateX(20px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes mSlideLeft {
+      from { opacity: 0; transform: translateX(-20px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes mFlash {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tweak text-pretty class */
+    .text-pretty { text-wrap: pretty; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="Minimalist/data.jsx"></script>
+  <script type="text/babel" src="Minimalist/shared.jsx"></script>
+  <script type="text/babel" src="Minimalist/skill-tree.jsx"></script>
+  <script type="text/babel" src="Minimalist/training.jsx"></script>
+  <script type="text/babel" src="Minimalist/gameplan.jsx"></script>
+  <script type="text/babel" src="Minimalist/nemesis.jsx"></script>
+  <script type="text/babel" src="Minimalist/app.jsx"></script>
+</body>
+</html>
